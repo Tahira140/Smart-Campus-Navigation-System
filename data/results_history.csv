@@ -1,0 +1,25 @@
+Timestamp,Start,Destination,Algorithm,Distance (m),Time (ms),Nodes Explored,Path Found,Blocked Nodes
+2025-12-14 17:04:28,Main Gate,Sports Complex,A* (A-Star),515.69,0.2148,6,Yes,None
+2025-12-14 17:04:28,Main Gate,Sports Complex,UCS (Uniform Cost Search),515.69,0.1557,14,Yes,None
+2025-12-14 17:04:42,Main Gate,Sports Complex,A* (A-Star),0.00,0.0157,0,No,None
+2025-12-14 17:04:42,Main Gate,Sports Complex,UCS (Uniform Cost Search),0.00,0.0088,0,No,None
+2025-12-14 17:04:47,Main Gate,Sports Complex,A* (A-Star),0.00,0.0136,0,No,None
+2025-12-14 17:04:47,Main Gate,Sports Complex,UCS (Uniform Cost Search),0.00,0.0088,0,No,None
+2025-12-14 17:05:50,Main Gate,Sports Complex,A* (A-Star),647.21,0.1390,6,Yes,None
+2025-12-14 17:05:50,Main Gate,Sports Complex,UCS (Uniform Cost Search),647.21,0.1976,10,Yes,None
+2025-12-14 17:06:04,Main Gate,Sports Complex,A* (A-Star),515.69,0.1433,6,Yes,None
+2025-12-14 17:06:04,Main Gate,Sports Complex,UCS (Uniform Cost Search),515.69,0.1180,12,Yes,None
+2025-12-14 17:06:15,Main Gate,Hostel Block,A* (A-Star),450.19,0.1159,5,Yes,None
+2025-12-14 17:06:15,Main Gate,Hostel Block,UCS (Uniform Cost Search),450.19,0.1078,10,Yes,None
+2025-12-14 17:07:32,Main Gate,Sports Complex,A* (A-Star),0.00,0.0169,0,No,None
+2025-12-14 17:07:33,Main Gate,Sports Complex,A* (A-Star),0.00,0.0114,0,No,None
+2025-12-14 17:07:33,Main Gate,Sports Complex,A* (A-Star),0.00,0.0091,0,No,None
+2025-12-14 17:07:34,Main Gate,Sports Complex,A* (A-Star),0.00,0.0091,0,No,None
+2025-12-14 17:07:34,Main Gate,Sports Complex,A* (A-Star),0.00,0.0091,0,No,None
+2025-12-14 17:07:35,Main Gate,Sports Complex,A* (A-Star),0.00,0.0112,0,No,None
+2025-12-14 17:07:39,Main Gate,Sports Complex,A* (A-Star),0.00,0.0107,0,No,None
+2025-12-14 17:07:39,Main Gate,Sports Complex,A* (A-Star),0.00,0.0095,0,No,None
+2025-12-14 17:08:06,Main Gate,Sports Complex,A* (A-Star),515.69,0.1638,6,Yes,None
+2025-12-14 17:12:29,Main Gate,Sports Complex,A* (A-Star),515.69,0.1078,6,Yes,None
+2025-12-14 17:12:45,Main Gate,Sports Complex,A* (A-Star),515.69,0.2580,6,Yes,None
+2025-12-14 17:12:53,Main Gate,Sports Complex,A* (A-Star),515.69,0.1674,6,Yes,None

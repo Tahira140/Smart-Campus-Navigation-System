@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Admin Panel - Smart Campus Navigation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='overrides.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .admin-header { color: white; margin-bottom: 30px; text-align: center; }
+        .admin-header h1 { font-size: 2.5em; color: white; margin-bottom: 10px; }
+        .admin-header p { color: #aaa; font-size: 1.1em; }
+        
+        .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px; }
+        .admin-section { background: rgba(255, 255, 255, 0.95); padding: 25px; border-radius: 12px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); }
+        .admin-section h2 { color: #667eea; margin-bottom: 20px; font-size: 1.5em; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #1a1a2e; font-weight: 600; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 0.95em; }
+        .form-group input:focus { outline: none; border-color: #667eea; box-shadow: 0 0 5px rgba(102, 126, 234, 0.3); }
+        
+        .btn-submit { width: 100%; padding: 12px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 8px; font-size: 1em; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4); }
+        .btn-submit:active { transform: translateY(0); }
+        
+        .buildings-list { max-width: 100%; }
+        .building-item { background: #f8f9fa; padding: 15px; margin-bottom: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #667eea; }
+        .building-info { flex: 1; }
+        .building-name { font-weight: 600; color: #1a1a2e; font-size: 1.05em; }
+        .building-coords { font-size: 0.9em; color: #666; margin-top: 5px; }
+        .building-actions { display: flex; gap: 8px; }
+        
+        .btn-icon { padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9em; transition: all 0.2s; }
+        .btn-edit { background: #3498db; color: white; }
+        .btn-edit:hover { background: #2980b9; }
+        .btn-delete { background: #e74c3c; color: white; }
+        .btn-delete:hover { background: #c0392b; }
+        
+        .admin-message { padding: 12px; margin-bottom: 15px; border-radius: 8px; display: none; }
+        .admin-message.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .admin-message.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        
+        .back-btn { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; transition: all 0.3s; }
+        .back-btn:hover { background: #764ba2; }
+        
+        @media (max-width: 768px) {
+            .admin-grid { grid-template-columns: 1fr; }
+            .admin-header h1 { font-size: 1.8em; }
+            .building-item { flex-direction: column; align-items: flex-start; }
+            .building-actions { width: 100%; margin-top: 10px; }
+            .btn-icon { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Smart Campus Navigation</span>
+            </div>
+            <div class="nav-stats">
+                <a href="/" style="color: white; text-decoration: none; padding: 10px 20px; background: #667eea; border-radius: 6px; transition: all 0.3s;">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>🎓 Admin Panel</h1>
+            <p>Manage Campus Buildings</p>
+        </div>
+
+        <div class="admin-grid">
+            <!-- Add Building Section -->
+            <div class="admin-section">
+                <h2><i class="fas fa-plus"></i> Add New Building</h2>
+                <div class="admin-message" id="addMessage"></div>
+                <form id="addForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-building"></i> Building Name</label>
+                        <input type="text" id="buildingName" placeholder="e.g., Main Campus" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-location-dot"></i> X Coordinate</label>
+                        <input type="number" id="buildingX" placeholder="e.g., 100" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-location-dot"></i> Y Coordinate</label>
+                        <input type="number" id="buildingY" placeholder="e.g., 150" step="0.1" required>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-save"></i> Add Building
+                    </button>
+                </form>
+            </div>
+
+            <!-- Buildings List Section -->
+            <div class="admin-section">
+                <h2><i class="fas fa-list"></i> All Buildings (<span id="buildingCount">0</span>)</h2>
+                <div class="admin-message" id="listMessage"></div>
+                <div class="buildings-list" id="buildingsList">
+                    <p style="text-align: center; color: #999;">Loading buildings...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load buildings on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBuildings();
+        });
+
+        // Load all buildings
+        async function loadBuildings() {
+            try {
+                const response = await fetch('/api/buildings');
+                const buildings = await response.json();
+                
+                const buildingsList = document.getElementById('buildingsList');
+                const buildingCount = document.getElementById('buildingCount');
+                
+                buildingCount.textContent = buildings.length;
+                
+                if (buildings.length === 0) {
+                    buildingsList.innerHTML = '<p style="text-align: center; color: #999;">No buildings yet. Add one!</p>';
+                    return;
+                }
+                
+                buildingsList.innerHTML = buildings.map(building => `
+                    <div class="building-item">
+                        <div class="building-info">
+                            <div class="building-name">${building.name}</div>
+                            <div class="building-coords">
+                                📍 X: ${building.x.toFixed(2)}, Y: ${building.y.toFixed(2)}
+                            </div>
+                        </div>
+                        <div class="building-actions">
+                            <button class="btn-icon btn-edit" onclick="editBuilding('${building.name}', ${building.x}, ${building.y})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteBuilding('${building.name}')">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading buildings:', error);
+                document.getElementById('buildingsList').innerHTML = '<p style="color: red;">Error loading buildings</p>';
+            }
+        }
+
+        // Add building
+        document.getElementById('addForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('buildingName').value;
+            const x = parseFloat(document.getElementById('buildingX').value);
+            const y = parseFloat(document.getElementById('buildingY').value);
+            
+            try {
+                const response = await fetch('/api/admin/add-building', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, x, y })
+                });
+                
+                const result = await response.json();
+                const msgEl = document.getElementById('addMessage');
+                
+                if (result.success) {
+                    msgEl.className = 'admin-message success';
+                    msgEl.textContent = '✅ Building added successfully!';
+                    msgEl.style.display = 'block';
+                    document.getElementById('addForm').reset();
+                    loadBuildings();
+                    setTimeout(() => msgEl.style.display = 'none', 3000);
+                } else {
+                    msgEl.className = 'admin-message error';
+                    msgEl.textContent = '❌ ' + result.error;
+                    msgEl.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                const msgEl = document.getElementById('addMessage');
+                msgEl.className = 'admin-message error';
+                msgEl.textContent = '❌ Error adding building';
+                msgEl.style.display = 'block';
+            }
+        });
+
+        // Delete building
+        async function deleteBuilding(name) {
+            if (!confirm(`Delete "${name}"?`)) return;
+            
+            try {
+                const response = await fetch('/api/admin/delete-building', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name })
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    loadBuildings();
+                    showMessage('listMessage', '✅ Building deleted!', 'success');
+                } else {
+                    showMessage('listMessage', '❌ ' + result.error, 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('listMessage', '❌ Error deleting building', 'error');
+            }
+        }
+
+        // Edit building (simplified - show alert with current values)
+        function editBuilding(name, x, y) {
+            const newX = prompt(`Edit X coordinate for "${name}":`, x);
+            if (newX === null) return;
+            
+            const newY = prompt('Edit Y coordinate:', y);
+            if (newY === null) return;
+            
+            updateBuilding(name, parseFloat(newX), parseFloat(newY));
+        }
+
+        // Update building
+        async function updateBuilding(name, x, y) {
+            try {
+                const response = await fetch('/api/admin/update-building', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, x, y })
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    loadBuildings();
+                    showMessage('listMessage', '✅ Building updated!', 'success');
+                } else {
+                    showMessage('listMessage', '❌ ' + result.error, 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('listMessage', '❌ Error updating building', 'error');
+            }
+        }
+
+        // Show message helper
+        function showMessage(elementId, text, type) {
+            const msgEl = document.getElementById(elementId);
+            msgEl.className = `admin-message ${type}`;
+            msgEl.textContent = text;
+            msgEl.style.display = 'block';
+            setTimeout(() => msgEl.style.display = 'none', 3000);
+        }
+    </script>
+</body>
+</html>

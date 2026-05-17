@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Smart Campus Navigation System - AI Pathfinding</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='overrides.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Smart Campus Navigation</span>
+            </div>
+            <div class="nav-stats">
+                <div class="stat-item" title="Total buildings">
+                    <i class="fas fa-building"></i>
+                    <span id="building-count">12</span> Buildings
+                </div>
+                <div class="stat-item" title="Total paths">
+                    <i class="fas fa-route"></i>
+                    <span id="path-count">20</span> Paths
+                </div>
+                <a class="admin-button" href="/admin">
+                    <i class="fas fa-cog"></i> Admin Panel
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">AI-Powered</span> Campus Navigation
+                </h1>
+                <p class="hero-subtitle">
+                    <i class="fas fa-brain"></i> Intelligent Pathfinding Algorithms in Action
+                </p>
+                <div class="hero-badges">
+                    <span class="badge badge-success"><i class="fas fa-check-circle"></i> Real-time</span>
+                    <span class="badge badge-info"><i class="fas fa-chart-line"></i> Optimized</span>
+                    <span class="badge badge-warning"><i class="fas fa-robot"></i> AI-Powered</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2 style="text-align: center; color: white; margin-bottom: 40px; font-size: 2.2em; font-weight: 800;">Why Our Algorithm Wins</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>A* Algorithm</h3>
+                    <p>Intelligent heuristic search using Euclidean distance. Explores fewer nodes and finds paths faster.</p>
+                    <div class="feature-stat">57% fewer nodes explored</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>UCS Baseline</h3>
+                    <p>Uniform cost search for fair comparison. Explores all paths uniformly without direction guidance.</p>
+                    <div class="feature-stat">Exhaustive but slower</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Real-Time Results</h3>
+                    <p>Execute algorithms instantly on your campus. See paths, distances, and efficiency metrics live.</p>
+                    <div class="feature-stat">Sub-millisecond execution</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel: Controls -->
+            <div class="left-panel">
+                <!-- Location Selection -->
+                <div class="card card-hover">
+                    <div class="card-header">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h2>Select Locations</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-play-circle"></i> Start Location:
+                        </label>
+                        <select id="start-location" class="select-box">
+                            <option value="">-- Choose Starting Point --</option>
+                            {% for building in buildings %}
+                            <option value="{{ building }}">{{ building }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-flag-checkered"></i> Destination:
+                        </label>
+                        <select id="destination" class="select-box">
+                            <option value="">-- Choose Destination --</option>
+                            {% for building in buildings %}
+                            <option value="{{ building }}">{{ building }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Algorithm Selection -->
+                <div class="card card-hover">
+                    <div class="card-header">
+                        <i class="fas fa-microchip"></i>
+                        <h2>Algorithm Selection</h2>
+                    </div>
+                    
+                    <div class="algorithm-cards">
+                        <label class="algorithm-card">
+                            <input type="radio" name="algorithm" value="astar" checked>
+                            <div class="algorithm-content">
+                                <i class="fas fa-brain"></i>
+                                <h3>A* Algorithm</h3>
+                                <p>Intelligent heuristic search</p>
+                                <span class="algo-badge">Fastest</span>
+                            </div>
+                        </label>
+                        
+                        <label class="algorithm-card">
+                            <input type="radio" name="algorithm" value="dijkstra">
+                            <div class="algorithm-content">
+                                <i class="fas fa-route"></i>
+                                <h3>Dijkstra</h3>
+                                <p>Optimal cost-based search</p>
+                                <span class="algo-badge">Optimal</span>
+                            </div>
+                        </label>
+                        
+                        <label class="algorithm-card">
+                            <input type="radio" name="algorithm" value="ucs">
+                            <div class="algorithm-content">
+                                <i class="fas fa-search"></i>
+                                <h3>UCS</h3>
+                                <p>Uniform cost search</p>
+                                <span class="algo-badge">Guaranteed</span>
+                            </div>
+                        </label>
+
+                        <label class="algorithm-card">
+                            <input type="radio" name="algorithm" value="bfs">
+                            <div class="algorithm-content">
+                                <i class="fas fa-layer-group"></i>
+                                <h3>BFS</h3>
+                                <p>Minimum hops path</p>
+                                <span class="algo-badge">Simple</span>
+                            </div>
+                        </label>
+
+                        <label class="algorithm-card">
+                            <input type="radio" name="algorithm" value="dfs">
+                            <div class="algorithm-content">
+                                <i class="fas fa-arrow-down"></i>
+                                <h3>DFS</h3>
+                                <p>Deep path exploration</p>
+                                <span class="algo-badge">Memory-Eff</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="card card-hover">
+                    <button id="find-path-btn" class="btn btn-primary btn-animated">
+                        <i class="fas fa-search"></i>
+                        <span>Find Optimal Path</span>
+                    </button>
+                    <button id="animate-path-btn" class="btn btn-success btn-animated">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Animate Pathfinding</span>
+                    </button>
+                    <button id="compare-btn" class="btn btn-secondary btn-animated">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Compare Algorithms</span>
+                    </button>
+                </div>
+
+                <!-- Animation Info -->
+                <div class="card" id="animation-info-card" style="display: none; background: rgba(102, 126, 234, 0.1); border: 2px solid #667eea;">
+                    <div id="animation-info" style="padding: 15px; text-align: center;"></div>
+                </div>
+
+                <!-- Results -->
+                <div class="card results-card" id="results-section" style="display: none;">
+                    <div class="card-header">
+                        <i class="fas fa-chart-pie"></i>
+                        <h2>Results</h2>
+                    </div>
+                    <div id="results-content"></div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Visualization -->
+            <div class="right-panel">
+                <div class="card card-visualization">
+                    <div class="card-header">
+                        <i class="fas fa-map"></i>
+                        <h2>Interactive Campus Map</h2>
+                        <div class="map-legend">
+                            <span class="legend-item"><span class="dot dot-start"></span> Start</span>
+                            <span class="legend-item"><span class="dot dot-end"></span> End</span>
+                            <span class="legend-item"><span class="dot dot-path"></span> Path</span>
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="campus-canvas" width="1150" height="820"></canvas>
+                    </div>
+                </div>
+
+                <!-- Statistics Dashboard -->
+                <div class="stats-dashboard" id="stats-dashboard" style="display: none;">
+                    <div class="stat-card">
+                        <i class="fas fa-route"></i>
+                        <div class="stat-content">
+                            <h4>Distance</h4>
+                            <p id="stat-distance">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-project-diagram"></i>
+                        <div class="stat-content">
+                            <h4>Nodes Explored</h4>
+                            <p id="stat-nodes">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-content">
+                            <h4>Time</h4>
+                            <p id="stat-time">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <div class="stat-content">
+                            <h4>Efficiency</h4>
+                            <p id="stat-efficiency">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>
+                    <i class="fas fa-code"></i> 
+                    Powered by AI Pathfinding Algorithms
+                </p>
+                <p class="footer-credits">
+                    © 2025 Smart Campus Navigation System | 
+                    <span class="gradient-text">AI Project</span>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loader">
+            <div class="spinner"></div>
+            <p>Computing optimal path...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+{
+  "buildings": {
+    "Main Gate": {
+      "x": 0,
+      "y": 0
+    },
+    "Library": {
+      "x": 150,
+      "y": 100
+    },
+    "Cafeteria": {
+      "x": 100,
+      "y": 200
+    },
+    "Admin Block": {
+      "x": 300,
+      "y": 50
+    },
+    "Computer Lab": {
+      "x": 250,
+      "y": 150
+    },
+    "Lecture Hall A": {
+      "x": 200,
+      "y": 250
+    },
+    "Lecture Hall B": {
+      "x": 350,
+      "y": 200
+    },
+    "Sports Complex": {
+      "x": 400,
+      "y": 300
+    },
+    "Hostel Block": {
+      "x": 50,
+      "y": 350
+    },
+    "Engineering Block": {
+      "x": 300,
+      "y": 350
+    },
+    "Parking Area": {
+      "x": 100,
+      "y": 50
+    },
+    "Medical Center": {
+      "x": 450,
+      "y": 100
+    }
+  },
+  "edges": [
+    {
+      "from": "Main Gate",
+      "to": "Parking Area",
+      "weight": 111.80339887498948
+    },
+    {
+      "from": "Main Gate",
+      "to": "Library",
+      "weight": 180.27756377319946
+    },
+    {
+      "from": "Library",
+      "to": "Cafeteria",
+      "weight": 111.80339887498948
+    },
+    {
+      "from": "Library",
+      "to": "Computer Lab",
+      "weight": 111.80339887498948
+    },
+    {
+      "from": "Library",
+      "to": "Parking Area",
+      "weight": 70.71067811865476
+    },
+    {
+      "from": "Cafeteria",
+      "to": "Lecture Hall A",
+      "weight": 111.80339887498948
+    },
+    {
+      "from": "Cafeteria",
+      "to": "Hostel Block",
+      "weight": 158.11388300841898
+    },
+    {
+      "from": "Admin Block",
+      "to": "Computer Lab",
+      "weight": 111.80339887498948
+    },
+    {
+      "from": "Admin Block",
+      "to": "Medical Center",
+      "weight": 158.11388300841898
+    },
+    {
+      "from": "Admin Block",
+      "to": "Parking Area",
+      "weight": 200.0
+    },
+    {
+      "from": "Computer Lab",
+      "to": "Lecture Hall A",
+      "weight": 111.80339887498948
+    },
+    {
+      "from": "Computer Lab",
+      "to": "Lecture Hall B",
+      "weight": 111.80339887498948
+    },
+    {
+      "from": "Lecture Hall A",
+      "to": "Lecture Hall B",
+      "weight": 158.11388300841898
+    },
+    {
+      "from": "Lecture Hall A",
+      "to": "Engineering Block",
+      "weight": 141.4213562373095
+    },
+    {
+      "from": "Lecture Hall B",
+      "to": "Sports Complex",
+      "weight": 111.80339887498948
+    },
+    {
+      "from": "Lecture Hall B",
+      "to": "Engineering Block",
+      "weight": 158.11388300841898
+    },
+    {
+      "from": "Lecture Hall B",
+      "to": "Medical Center",
+      "weight": 141.4213562373095
+    },
+    {
+      "from": "Sports Complex",
+      "to": "Engineering Block",
+      "weight": 111.80339887498948
+    },
+    {
+      "from": "Sports Complex",
+      "to": "Medical Center",
+      "weight": 206.15528128088303
+    },
+    {
+      "from": "Hostel Block",
+      "to": "Engineering Block",
+      "weight": 250.0
+    }
+  ]
+}

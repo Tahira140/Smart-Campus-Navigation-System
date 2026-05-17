@@ -1,0 +1,220 @@
+/* BRIGHTNESS & CONTRAST OVERRIDES */
+
+/* Make all cards bright white */
+.card {
+    background: #ffffff !important;
+    border: 2px solid #667eea !important;
+}
+
+/* ======== FEATURES SECTION - MAXIMUM VISIBILITY ======== */
+.features-section h2 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8) !important;
+    font-weight: 900 !important;
+}
+
+.feature-card {
+    background: rgba(40, 30, 100, 0.5) !important;
+    border: 1px solid rgba(102, 126, 234, 0.4) !important;
+}
+
+.feature-card h3 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.7) !important;
+    font-weight: 800 !important;
+    font-size: 1.25em !important;
+}
+
+.feature-card p {
+    color: #e8ecff !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6) !important;
+    font-weight: 600 !important;
+    font-size: 1em !important;
+    line-height: 1.6 !important;
+}
+
+.feature-stat {
+    background: #667eea !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5) !important;
+    display: inline-block !important;
+    padding: 8px 16px !important;
+    border-radius: 20px !important;
+    margin-top: 12px !important;
+}
+
+.feature-icon {
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6) !important;
+}
+
+/* ======== CARD STYLES ======== */
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(102, 126, 234, 0.5) !important;
+}
+
+.card-header {
+    border-bottom: 3px solid #667eea !important;
+}
+
+.card-header h2 {
+    color: #1a1a2e !important;
+    font-weight: 800 !important;
+}
+
+
+/* Form labels - BIG and BOLD */
+.form-group label {
+    color: #1a1a2e !important;
+    font-weight: 800 !important;
+    font-size: 1.15em !important;
+    display: block !important;
+}
+
+/* Dropdowns - clear styling */
+.select-box {
+    background: #f8f9ff !important;
+    color: #1a1a2e !important;
+    border: 2px solid #667eea !important;
+    padding: 14px 16px !important;
+    font-weight: 700 !important;
+    font-size: 1.05em !important;
+}
+
+.select-box option {
+    color: #1a1a2e;
+    background: white;
+}
+
+/* Algorithm cards */
+.algorithm-content h3 {
+    color: #1a1a2e !important;
+    font-weight: 800 !important;
+    font-size: 1.3em !important;
+}
+
+.algorithm-content p {
+    color: #444 !important;
+    font-weight: 600 !important;
+    font-size: 0.95em !important;
+}
+
+/* Results section */
+#results-content {
+    color: #1a1a2e !important;
+    font-size: 1em !important;
+}
+
+.result-item {
+    color: #1a1a2e !important;
+    font-weight: 600 !important;
+    background: #f8f9ff !important;
+    border-left: 4px solid #667eea !important;
+    padding: 12px 15px !important;
+}
+
+.result-label {
+    color: #667eea !important;
+    font-weight: 800 !important;
+}
+
+strong, b {
+    color: #667eea !important;
+    font-weight: 800 !important;
+}
+
+h2, h3, h4, h5, h6 {
+    color: #1a1a2e !important;
+}
+
+/* Map legend */
+.map-legend {
+    font-size: 1em !important;
+    font-weight: 700 !important;
+    color: #1a1a2e !important;
+}
+
+/* Path display */
+.path-display {
+    background: #f0f4ff !important;
+    border-left: 4px solid #4CAF50 !important;
+    color: #1a1a2e !important;
+    font-weight: 600 !important;
+}
+
+/* Comparison table */
+.comparison-table {
+    font-size: 1em !important;
+}
+
+.comparison-table th {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: white !important;
+    font-weight: 800 !important;
+}
+
+.comparison-table td {
+    color: #1a1a2e !important;
+    font-weight: 600 !important;
+}
+
+/* Stats cards */
+.stat-card {
+    background: white !important;
+    border: 2px solid #667eea !important;
+    color: #1a1a2e !important;
+}
+
+.stat-card h4 {
+    color: #667eea !important;
+    font-weight: 800 !important;
+}
+
+.stat-card p {
+    color: #1a1a2e !important;
+    font-weight: 800 !important;
+}
+
+/* Buttons text */
+.btn {
+    font-weight: 800 !important;
+}
+
+/* General text visibility */
+body {
+    color: #1a1a2e;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #999 !important;
+}
+/* FOOTER VISIBILITY FIX - NO BACKGROUND BAR */
+footer {
+    background: transparent !important;
+    padding: 20px 0 !important;
+}
+
+footer .footer-content {
+    background: transparent !important;
+}
+
+footer p, footer span {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    font-size: 1.05em !important;
+    padding: 0 !important;
+    margin: 5px 0 !important;
+}
+
+footer a {
+    color: #667eea !important;
+    text-decoration: none !important;
+    font-weight: 700 !important;
+}
+
+footer a:hover {
+    color: #7f8eff !important;
+    text-decoration: underline !important;
+}
